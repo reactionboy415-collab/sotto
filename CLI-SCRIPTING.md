@@ -69,6 +69,24 @@ permission and local storage errors as well as transport failures; code 7 includ
 eligibility failures as well as rate limiting. Choose recovery from the operation and
 its diagnostic, with an explicit retry policy where appropriate.
 
+## Terminal styling and pipes
+
+Sotto automatically detects if standard output is a terminal. When you pipe output to another command or redirect it to a file, Sotto suppresses ANSI color codes and text decoration by default. See [Output themes](README.md#output-themes) in the README for more information on theme selection.
+
+To force plain output in an interactive terminal or in CI environments that capture logs, use the `--plain` flag or the `NO_COLOR` environment variable.
+
+- **Flag:** Pass `--plain` for a single command invocation.
+- **Environment:** Set the `NO_COLOR` environment variable (to any value) to suppress color for the entire process environment.
+
+```sh
+# Force plain output for a single command
+sotto secrets list --plain
+
+# Disable color for the entire script environment
+export NO_COLOR=1
+sotto secrets list
+```
+
 ## `sotto run` and the launched program
 
 `sotto run -- <command> [args...]` first prepares the secret environment and launches
